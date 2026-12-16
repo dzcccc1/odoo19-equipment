@@ -1,0 +1,5 @@
+﻿NAMES                  IMAGE         STATUS                    PORTS
+odoo19_equipment_app   odoo:19.0     Up 16 minutes             127.0.0.1:8070->8069/tcp, 127.0.0.1:8073->8072/tcp
+odoo19_equipment_db    postgres:16   Up 37 minutes (healthy)   5432/tcp
+odoo_app               odoo:17.0     Up 47 minutes             0.0.0.0:8069->8069/tcp, [::]:8069->8069/tcp, 0.0.0.0:8072->8072/tcp, [::]:8072->8072/tcp
+odoo_db                postgres:16   Up 47 minutes (healthy)   5432/tcp
