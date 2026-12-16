@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_category_user,category.user,model_edu_equipment_category,group_equipment_user,1,0,0,0
+access_category_specialist,category.specialist,model_edu_equipment_category,group_equipment_specialist,1,0,0,0
+access_category_manager,category.manager,model_edu_equipment_category,group_equipment_manager,1,1,1,1
+access_equipment_user,equipment.user,model_edu_equipment_item,group_equipment_user,1,0,0,0
+access_equipment_specialist,equipment.specialist,model_edu_equipment_item,group_equipment_specialist,1,1,1,0
+access_equipment_manager,equipment.manager,model_edu_equipment_item,group_equipment_manager,1,1,1,1
+access_request_user,request.user,model_edu_equipment_request,group_equipment_user,1,0,1,0
+access_request_specialist,request.specialist,model_edu_equipment_request,group_equipment_specialist,1,1,0,0
+access_request_manager,request.manager,model_edu_equipment_request,group_equipment_manager,1,1,1,0

@@ -1,0 +1,26 @@
+<odoo>
+    <menuitem id="menu_equipment_root"
+              name="Equipment"
+              web_icon="edu_equipment,static/description/icon.png"
+              groups="edu_equipment.group_equipment_user,edu_equipment.group_equipment_specialist,edu_equipment.group_equipment_manager"
+              sequence="10"/>
+
+    <menuitem id="menu_equipment_requests"
+              name="Requests"
+              parent="menu_equipment_root"
+              action="action_requests"
+              sequence="10"/>
+
+    <menuitem id="menu_equipment_inventory"
+              name="Inventory"
+              parent="menu_equipment_root"
+              action="action_equipment"
+              sequence="20"/>
+
+    <menuitem id="menu_equipment_categories"
+              name="Categories"
+              parent="menu_equipment_root"
+              action="action_categories"
+              groups="edu_equipment.group_equipment_manager"
+              sequence="30"/>
+</odoo>

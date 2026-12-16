@@ -1,0 +1,121 @@
+<odoo>
+    <template id="report_equipment_handover_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 13px;">
+                        <div class="text-center mb-4">
+                            <h2 class="mt-2 mb-1">EQUIPMENT HANDOVER ACT</h2>
+                            <div>
+                                No. <span t-field="doc.number"/>
+                                dated
+                                <span t-field="doc.actual_issue_date" t-options='{"widget": "date"}'/>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm table-bordered">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 32%;"><strong>Employee (recipient)</strong></td>
+                                    <td><span t-field="doc.employee_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Assigned specialist</strong></td>
+                                    <td><span t-field="doc.specialist_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Equipment</strong></td>
+                                    <td><span t-field="doc.equipment_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Inventory number</strong></td>
+                                    <td><span t-field="doc.equipment_id.inventory_number"/></td>
+                                </tr>
+                                <tr t-if="doc.equipment_id.serial_number">
+                                    <td><strong>Serial number</strong></td>
+                                    <td><span t-field="doc.equipment_id.serial_number"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Category</strong></td>
+                                    <td><span t-field="doc.category_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Location</strong></td>
+                                    <td><span t-field="doc.equipment_id.location"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Purpose</strong></td>
+                                    <td><span t-field="doc.purpose"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Expected return date</strong></td>
+                                    <td><span t-field="doc.expected_return_date" t-options='{"widget": "date"}'/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Condition on issue</strong></td>
+                                    <td><span t-field="doc.condition_on_issue"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Issue date</strong></td>
+                                    <td><span t-field="doc.actual_issue_date" t-options='{"widget": "date"}'/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Issued by</strong></td>
+                                    <td><span t-field="doc.issued_by_id"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <t t-if="doc.state == 'returned'">
+                            <h4 class="mt-4 mb-2">Return information</h4>
+                            <table class="table table-sm table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <td style="width: 32%;"><strong>Return date</strong></td>
+                                        <td><span t-field="doc.actual_return_date" t-options='{"widget": "date"}'/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Condition on return</strong></td>
+                                        <td><span t-field="doc.condition_on_return"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Return accepted by</strong></td>
+                                        <td><span t-field="doc.returned_by_id"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Timeliness</strong></td>
+                                        <td><span t-field="doc.return_status"/></td>
+                                    </tr>
+                                    <tr t-if="doc.return_note">
+                                        <td><strong>Return note</strong></td>
+                                        <td><span t-field="doc.return_note"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <p class="mt-4">
+                            The equipment listed above was handed over in the condition stated and
+                            must be returned by the expected return date. The recipient is responsible
+                            for the safe use of the equipment. Any damage, loss or missing accessories
+                            must be reported to the assigned specialist immediately.
+                        </p>
+
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                <div class="border-top pt-1">
+                                    Issued by: <span t-field="doc.issued_by_id.name"/>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="border-top pt-1">
+                                    Received by: <span t-field="doc.employee_id.name"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

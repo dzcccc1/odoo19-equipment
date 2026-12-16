@@ -1,0 +1,217 @@
+<odoo>
+    <record id="view_request_list" model="ir.ui.view">
+        <field name="name">edu.equipment.request.list</field>
+        <field name="model">edu.equipment.request</field>
+        <field name="arch" type="xml">
+            <list string="Equipment Requests"
+                  decoration-danger="return_status in ('overdue', 'failed')"
+                  decoration-info="state == 'issued'"
+                  decoration-success="state == 'returned'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="number"/>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="equipment_id"/>
+                <field name="category_id" optional="hide"/>
+                <field name="specialist_id"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'new'"
+                       decoration-primary="state == 'approved'"
+                       decoration-warning="state == 'issued'"
+                       decoration-success="state == 'returned'"
+                       decoration-muted="state == 'cancelled'"/>
+                <field name="expected_return_date"/>
+                <field name="actual_return_date" optional="show"/>
+                <field name="return_status" widget="badge"
+                       decoration-success="return_status in ('on_time', 'met')"
+                       decoration-danger="return_status in ('overdue', 'failed')"/>
+                <field name="overdue_days" optional="hide"/>
+                <field name="is_overdue" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_request_form" model="ir.ui.view">
+        <field name="name">edu.equipment.request.form</field>
+        <field name="model">edu.equipment.request</field>
+        <field name="arch" type="xml">
+            <form string="Equipment Request">
+                <field name="is_manager" invisible="1"/>
+                <field name="is_specialist" invisible="1"/>
+                <header>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-primary"
+                            groups="edu_equipment.group_equipment_manager"
+                            invisible="state != 'new'"/>
+                    <button name="action_issue" type="object" string="Issue Equipment"
+                            class="btn-primary"
+                            groups="edu_equipment.group_equipment_specialist,edu_equipment.group_equipment_manager"
+                            invisible="state != 'approved'"/>
+                    <button name="action_return" type="object" string="Accept Return"
+                            class="btn-primary"
+                            groups="edu_equipment.group_equipment_specialist,edu_equipment.group_equipment_manager"
+                            invisible="state != 'issued'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            class="btn-secondary"
+                            groups="edu_equipment.group_equipment_manager"
+                            invisible="state not in ('new', 'approved')"/>
+                    <button name="action_print_handover" type="object" string="Handover Act"
+                            class="btn-secondary"
+                            invisible="state not in ('issued', 'returned')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="new,approved,issued,returned,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Laptop for a business trip"/>
+                        </h1>
+                        <group>
+                            <field name="number"/>
+                        </group>
+                    </div>
+                    <group>
+                        <group string="Request">
+                            <field name="employee_id" readonly="not is_manager"/>
+                            <field name="equipment_id"
+                                   domain="[('status', '=', 'available')]"
+                                   readonly="state != 'new'"/>
+                            <field name="category_id" readonly="1"/>
+                            <field name="expected_return_date"
+                                   readonly="state != 'new' and not is_manager"/>
+                        </group>
+                        <group string="Processing">
+                            <field name="specialist_id"
+                                   readonly="not is_manager or state not in ('new', 'approved')"
+                                   help="A specialist must be selected before the request can be approved."/>
+                            <field name="approved_by_id"/>
+                            <field name="approved_at"/>
+                            <field name="issued_by_id"/>
+                            <field name="issued_at"/>
+                            <field name="actual_issue_date"/>
+                        </group>
+                    </group>
+                    <group string="Purpose">
+                        <field name="purpose" nolabel="1" colspan="2"
+                               readonly="state != 'new'"
+                               placeholder="Explain why the equipment is needed and where it will be used."/>
+                    </group>
+                    <group string="Return">
+                        <group>
+                            <field name="condition_on_issue"/>
+                            <field name="condition_on_return"
+                                   readonly="state != 'issued' or not (is_manager or is_specialist)"/>
+                            <field name="actual_return_date"/>
+                            <field name="returned_by_id"/>
+                            <field name="returned_at"/>
+                        </group>
+                        <group>
+                            <field name="return_note"
+                                   readonly="state != 'issued' or not (is_manager or is_specialist)"
+                                   placeholder="Describe any damage, missing accessories or remarks..."/>
+                        </group>
+                    </group>
+                    <group string="Timeliness">
+                        <group>
+                            <field name="return_status" widget="badge"
+                                   decoration-success="return_status in ('on_time', 'met')"
+                                   decoration-danger="return_status in ('overdue', 'failed')"/>
+                            <field name="is_overdue"/>
+                            <field name="overdue_days"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_request_kanban" model="ir.ui.view">
+        <field name="name">edu.equipment.request.kanban</field>
+        <field name="model">edu.equipment.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false"
+                    quick_create="false" group_create="false" sample="1">
+                <field name="number"/>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="equipment_id"/>
+                <field name="specialist_id"/>
+                <field name="expected_return_date"/>
+                <field name="return_status"/>
+                <field name="is_overdue"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <span class="fw-bold"><field name="number"/></span>
+                            <field name="return_status" widget="badge"
+                                   decoration-success="return_status in ('on_time', 'met')"
+                                   decoration-danger="return_status in ('overdue', 'failed')"/>
+                        </div>
+                        <div class="fw-semibold text-truncate mt-1"><field name="name"/></div>
+                        <div class="small mt-2">
+                            <div><i class="fa fa-user me-1" title="Employee"/> <field name="employee_id"/></div>
+                            <div><i class="fa fa-laptop me-1" title="Equipment"/> <field name="equipment_id"/></div>
+                            <div><i class="fa fa-user-secret me-1" title="Specialist"/> <field name="specialist_id"/></div>
+                            <div><i class="fa fa-calendar me-1" title="Expected return"/> <field name="expected_return_date"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_request_search" model="ir.ui.view">
+        <field name="name">edu.equipment.request.search</field>
+        <field name="model">edu.equipment.request</field>
+        <field name="arch" type="xml">
+            <search string="Equipment Requests">
+                <field name="number"/>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="equipment_id"/>
+                <field name="category_id"/>
+                <field name="specialist_id"/>
+                <separator/>
+                <filter name="my_requests" string="My Requests"
+                        domain="[('employee_id', '=', uid)]"/>
+                <filter name="assigned_to_me" string="Assigned to Me"
+                        domain="[('specialist_id', '=', uid)]"/>
+                <filter name="overdue" string="Overdue"
+                        domain="[('is_overdue', '=', True)]"/>
+                <filter name="waiting_approval" string="Waiting Approval"
+                        domain="[('state', '=', 'new')]"/>
+                <filter name="issued" string="Issued"
+                        domain="[('state', '=', 'issued')]"/>
+                <filter name="returned" string="Returned"
+                        domain="[('state', '=', 'returned')]"/>
+                <filter name="failed_returns" string="Returned Late"
+                        domain="[('return_status', '=', 'failed')]"/>
+                <filter name="cancelled" string="Cancelled"
+                        domain="[('state', '=', 'cancelled')]"/>
+                <group>
+                    <filter name="group_state" string="State" domain="[]" context="{'group_by': 'state'}"/>
+                    <filter name="group_equipment" string="Equipment" domain="[]" context="{'group_by': 'equipment_id'}"/>
+                    <filter name="group_category" string="Category" domain="[]" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_employee" string="Employee" domain="[]" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_specialist" string="Specialist" domain="[]" context="{'group_by': 'specialist_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_requests" model="ir.actions.act_window">
+        <field name="name">Equipment Requests</field>
+        <field name="res_model">edu.equipment.request</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_request_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first equipment request
+            </p>
+            <p>
+                Request equipment, follow manager approval and specialist
+                assignment, then control issue and return dates.
+            </p>
+        </field>
+    </record>
+</odoo>

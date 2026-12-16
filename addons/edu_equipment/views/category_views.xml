@@ -1,0 +1,81 @@
+<odoo>
+    <record id="view_category_list" model="ir.ui.view">
+        <field name="name">edu.equipment.category.list</field>
+        <field name="model">edu.equipment.category</field>
+        <field name="arch" type="xml">
+            <list string="Equipment Categories" decoration-muted="not active">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="equipment_count"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_category_form" model="ir.ui.view">
+        <field name="name">edu.equipment.category.form</field>
+        <field name="model">edu.equipment.category</field>
+        <field name="arch" type="xml">
+            <form string="Equipment Category">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                    <notebook>
+                        <page string="Equipment" name="equipment">
+                            <field name="equipment_ids" readonly="1">
+                                <list>
+                                    <field name="inventory_number"/>
+                                    <field name="name"/>
+                                    <field name="location"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_category_search" model="ir.ui.view">
+        <field name="name">edu.equipment.category.search</field>
+        <field name="model">edu.equipment.category</field>
+        <field name="arch" type="xml">
+            <search string="Equipment Categories">
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_active" string="Active Status" domain="[]" context="{'group_by': 'active'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_categories" model="ir.actions.act_window">
+        <field name="name">Categories</field>
+        <field name="res_model">edu.equipment.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_category_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create an equipment category
+            </p>
+            <p>
+                Categories group the inventory and make it easier to find
+                suitable equipment.
+            </p>
+        </field>
+    </record>
+</odoo>

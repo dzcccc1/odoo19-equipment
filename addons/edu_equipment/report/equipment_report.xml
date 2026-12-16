@@ -1,0 +1,12 @@
+<odoo>
+    <record id="action_report_equipment_handover" model="ir.actions.report">
+        <field name="name">Equipment Handover Act</field>
+        <field name="model">edu.equipment.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_equipment.report_equipment_handover_document</field>
+        <field name="report_file">edu_equipment.report_equipment_handover_document</field>
+        <field name="print_report_name">'Handover Act - %s' % (object.number)</field>
+        <field name="binding_model_id" ref="model_edu_equipment_request"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>
