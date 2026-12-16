@@ -254,7 +254,8 @@ python scripts\build_terminal_figures.py
 
 ![GitHub repository](docs/evidence/github_repo.png)
 
-Ветка `main`, 5 коммитов; последний коммит — `docs: finalize README, installation guide and GitHub metadata`.
+Ветка `main`; история коммитов отражает этапы разработки: каркас и модели; безопасность,
+представления и тесты; демо-данные, диаграммы и скриншоты; отчёт; финализация документации.
 
 ```bash
 git clone https://github.com/dzcccc1/odoo19-equipment.git
