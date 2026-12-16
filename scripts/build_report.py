@@ -431,7 +431,7 @@ title_line('(инвентаризация, выдача, возврат)»', bol
 title_line('Вариант № 4', bold=True, after=28)
 title_line('Направление подготовки 09.04.04 «Программная инженерия»', after=38)
 
-title_line('Выполнил: студент группы ПРИк-126', align=RIGHT, after=0)
+title_line('Выполнил: студент группы ПРИм-126', align=RIGHT, after=0)
 title_line('Дай Чжичэн', align=RIGHT, after=18)
 title_line('Проверил: доцент, к.т.н.', align=RIGHT, after=0)
 title_line('Салех Х.М.', align=RIGHT, after=80)
