@@ -252,6 +252,10 @@ python scripts\build_terminal_figures.py
 
 Публичный репозиторий: **<https://github.com/dzcccc1/odoo19-equipment>**
 
+![GitHub repository](docs/evidence/github_repo.png)
+
+Ветка `main`, 5 коммитов; последний коммит — `docs: finalize README, installation guide and GitHub metadata`.
+
 ```bash
 git clone https://github.com/dzcccc1/odoo19-equipment.git
 cd odoo19-equipment
