@@ -1,0 +1,32 @@
+<odoo noupdate="1">
+    <record id="category_laptops" model="edu.equipment.category">
+        <field name="name">Laptops and Computers</field>
+        <field name="code">LAP</field>
+        <field name="description">Notebooks, desktop workstations and tablets.</field>
+    </record>
+    <record id="category_monitors" model="edu.equipment.category">
+        <field name="name">Monitors and Displays</field>
+        <field name="code">MON</field>
+        <field name="description">Monitors, projectors and presentation displays.</field>
+    </record>
+    <record id="category_network" model="edu.equipment.category">
+        <field name="name">Network Equipment</field>
+        <field name="code">NET</field>
+        <field name="description">Routers, switches, access points and network adapters.</field>
+    </record>
+    <record id="category_peripherals" model="edu.equipment.category">
+        <field name="name">Peripherals and Accessories</field>
+        <field name="code">PER</field>
+        <field name="description">Keyboards, mice, docks, cables and adapters.</field>
+    </record>
+    <record id="category_av" model="edu.equipment.category">
+        <field name="name">Audio and Video</field>
+        <field name="code">AV</field>
+        <field name="description">Cameras, microphones, speakers and conferencing kits.</field>
+    </record>
+    <record id="category_office" model="edu.equipment.category">
+        <field name="name">Office Equipment</field>
+        <field name="code">OFF</field>
+        <field name="description">Printers, scanners and other shared office devices.</field>
+    </record>
+</odoo>

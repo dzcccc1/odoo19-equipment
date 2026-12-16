@@ -1,0 +1,54 @@
+name: odoo19-equipment
+
+services:
+  db:
+    image: postgres:16
+    container_name: odoo19_equipment_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-odoo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-equipment_lab_2026}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - equipment_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-odoo} -d ${POSTGRES_DB:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+    networks: [equipment_net]
+
+  odoo:
+    image: ${ODOO_IMAGE:-odoo:19.0}
+    container_name: odoo19_equipment_app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ODOO_PORT:-8070}:8069"
+      - "127.0.0.1:${ODOO_GEVENT_PORT:-8073}:8072"
+    environment:
+      HOST: db
+      PORT: 5432
+      USER: ${POSTGRES_USER:-odoo}
+      PASSWORD: ${POSTGRES_PASSWORD:-equipment_lab_2026}
+    volumes:
+      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./addons:/mnt/extra-addons
+      - ./logs:/var/log/odoo
+      - equipment_odoo_data:/var/lib/odoo
+    networks: [equipment_net]
+
+volumes:
+  equipment_pg_data:
+    name: odoo19_equipment_pg_data
+  equipment_odoo_data:
+    name: odoo19_equipment_odoo_data
+
+networks:
+  equipment_net:
+    name: odoo19_equipment_net
+    driver: bridge
